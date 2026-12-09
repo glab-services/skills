@@ -1,6 +1,6 @@
 {
   "name": "glab-services",
-  "description": "The glab project and product workflows and the audit team for Claude Code",
+  "description": "The glab project and product workflows, manual QA tests and the audit team for Claude Code",
   "owner": {
     "name": "glab-services"
   },
@@ -14,6 +14,11 @@
       "name": "product",
       "source": "./plugins/product",
       "description": "The product lead: talk features through and write them as epic pages, ready for the project lead"
+    },
+    {
+      "name": "test",
+      "source": "./plugins/test",
+      "description": "Manual QA: /test:unit, /test:e2e and /test:regression, run by one tester agent"
     },
     {
       "name": "audit",

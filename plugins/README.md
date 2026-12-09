@@ -1,20 +1,21 @@
 # The plugins
 
-Three plugins, each a team of Claude Code sessions with one job. Each folder's `README.md` says how to install and use it; `docs/features/<plugin>.md` lists every skill, agent and workflow.
+Four plugins, each a team of Claude Code sessions with one job. Each folder's `README.md` says how to install and use it; `docs/features/<plugin>.md` lists every skill, agent and workflow.
 
 ## How they fit together
 
 ```
-product ──epics──▶ project
+product ──epics──▶ project ──PRs into stage──▶ test (before a release)
                       ▲
 audit ──top fixes, as issues──┘
 ```
 
 - **`product`** decides *what* to build and writes it as epics on a wiki.
 - **`project`** builds it: a lead turns an epic into issues, and one manager per repo builds them.
+- **`test`** checks it, on request or as the project lead's last step before `main`.
 - **`audit`** looks at what was built, across all repos, and sends what it finds back as tasks.
 
-Install only what you use, where you use it: `product` in the product repo, `project` in each code repo, `audit` in the folder you run audits from.
+Install only what you use, where you use it: `product` in the product repo, `project` and `test` in each code repo, `audit` in the folder you run audits from.
 
 ## `project` — the project workflow
 
@@ -31,6 +32,12 @@ For a bigger piece of work, a **lead** session agrees the scope with you, writes
 For deciding what to build. You talk a feature through with the product lead, and it writes a short **epic page** on a GitHub wiki: what and why, who it is for, in and out of scope, a *Done when* list a person can check, and open questions. It marks an epic `ready` only when it is clear enough to build, and records the wiki in each code repo's `AGENTS.md` so the project lead finds it. It writes no code. One skill, no agents.
 
 → [`product/README.md`](product/README.md)
+
+## `test` — manual QA
+
+For checking code on request. `/test:unit` runs the tests of what you changed, writes missing tests for a file, or reproduces a bug as a failing test. `/test:e2e` starts the repo's local services, runs its end-to-end suite or one flow, or turns an issue into an e2e test. `/test:regression` runs the full suite and reruns its failures on `origin/main`, so you see which are new. Each runs in its own **tester** agent (sonnet), edits only test files, and returns a verdict of at most 15 lines. The project lead runs e2e and regression before a release.
+
+→ [`test/README.md`](test/README.md)
 
 ## `audit` — the audit team
 
