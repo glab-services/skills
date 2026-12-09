@@ -1,0 +1,9 @@
+{
+  "name": "audit",
+  "version": "0.1.2",
+  "description": "Full audit of a product and its repos: a lead and parallel manager sessions run one-check cards for security, logic, performance, reliability and test gaps, verify the findings and report them where you choose",
+  "author": {
+    "name": "glab-services"
+  },
+  "repository": "https://github.com/glab-services/skills"
+}

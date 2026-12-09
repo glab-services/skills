@@ -1,0 +1,24 @@
+{
+  "name": "glab-services",
+  "description": "The glab project and product workflows and the audit team for Claude Code",
+  "owner": {
+    "name": "glab-services"
+  },
+  "plugins": [
+    {
+      "name": "project",
+      "source": "./plugins/project",
+      "description": "The glab project workflow: plan, develop, review, commit, push through four agents, with a lead and one manager per repo"
+    },
+    {
+      "name": "product",
+      "source": "./plugins/product",
+      "description": "The product lead: talk features through and write them as epic pages, ready for the project lead"
+    },
+    {
+      "name": "audit",
+      "source": "./plugins/audit",
+      "description": "Full audit of a product and its repos: a lead and manager sessions run one-check cards for security, logic, performance, reliability and test gaps, and report verified findings"
+    }
+  ]
+}

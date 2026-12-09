@@ -1,0 +1,9 @@
+{
+  "name": "project",
+  "version": "0.6.1",
+  "description": "The glab project workflow: plan, develop, review, commit, push through four agents; each plan opens its GitHub issue; every issue weighed, a heavy one split; a sensitive tier with a blind reviewer; a lead and one manager per repo, working in batches, docs written once per batch",
+  "author": {
+    "name": "glab-services"
+  },
+  "repository": "https://github.com/glab-services/skills"
+}

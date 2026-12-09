@@ -1,0 +1,9 @@
+{
+  "name": "product",
+  "version": "0.3.1",
+  "description": "The product lead: talk features through with the user and write them as epic pages, ready for the project lead to turn into GitHub issues",
+  "author": {
+    "name": "glab-services"
+  },
+  "repository": "https://github.com/glab-services/skills"
+}
