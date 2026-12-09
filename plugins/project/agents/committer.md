@@ -67,4 +67,4 @@ Push, force-push, amend, rebase, reset, `checkout` over dirty files, or create t
 
 ## Report
 
-Return the commit hash, the subject line, and the file list from `git show --stat`. If you refused to stage something, name it and say why. If you committed nothing, say why in one line.
+At most 5 lines: per commit, its hash and subject line, then its files from `git show --stat` on one line. If you refused to stage something, name it and say why. If you committed nothing, say why in one line.

@@ -1,34 +1,24 @@
 {
   "name": "glab-services",
-  "description": "The glab project and product workflows, manual QA tests, the archived glab plugin, and the glab-team tools for Claude Code",
+  "description": "The glab project and product workflows and the audit team for Claude Code",
   "owner": {
     "name": "glab-services"
   },
   "plugins": [
     {
-      "name": "glab",
-      "source": "./plugins/glab",
-      "description": "Archived: the earlier full glab workflow (0.21.0), kept as is. Use project and product instead"
-    },
-    {
       "name": "project",
       "source": "./plugins/project",
-      "description": "The glab project workflow: plan, develop, review, commit, push through four agents, with briefs from product"
+      "description": "The glab project workflow: plan, develop, review, commit, push through four agents, with a lead and one manager per repo"
     },
     {
       "name": "product",
       "source": "./plugins/product",
-      "description": "The glab product level: a product plan, briefs and rules in a shared store, and a verdict on each project's plan"
+      "description": "The product lead: talk features through and write them as epic pages, ready for the project lead"
     },
     {
-      "name": "test",
-      "source": "./plugins/test",
-      "description": "Manual QA: /test:unit, /test:e2e and /test:regression, run by one tester agent"
-    },
-    {
-      "name": "glab-team",
-      "source": "./plugins/glab-team",
-      "description": "Team agent messaging: the /glab-team:messaging-* skills, the messaging MCP server and its hooks"
+      "name": "audit",
+      "source": "./plugins/audit",
+      "description": "Full audit of a product and its repos: a lead and manager sessions run one-check cards for security, logic, performance, reliability and test gaps, and report verified findings"
     }
   ]
 }

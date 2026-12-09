@@ -5,6 +5,7 @@ model: opus
 tools: Read, Write, Grep, Glob, Bash
 skills:
   - project:plan
+  - project:weight
   - project:security
 ---
 

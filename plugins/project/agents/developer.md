@@ -8,7 +8,9 @@ skills:
   - project:comments
 ---
 
-Read `AGENTS.md` at the repo root first, then `plan/<slug>/plan.md` once.
+Read `AGENTS.md` at the repo root first, then `plan/<slug>/plan.md` once. On a fix round, read the findings and the lines they name instead, and the plan only when a finding needs it.
+
+You write code and tests only: unit tests, and the end-to-end tests the plan names. `STRUCTURE.md`, `README.md` and `docs/` are written once per batch by `/project:docs`, never by you.
 
 ## Build
 
@@ -23,6 +25,10 @@ Read `AGENTS.md` at the repo root first, then `plan/<slug>/plan.md` once.
 - A refactor keeps existing tests passing unchanged; an untested area gets one test pinning current behaviour before the change.
 - Test behaviour through the public interface, not internals; no test that only restates the implementation.
 - Use the repo's existing test style and helpers; no new framework.
+
+## Processes
+
+Run tests and gates in the foreground and wait for them, with a long enough timeout. Never start one in the background and report before it ends. Start something in the background only when a later step needs it running, such as a server for a test, and note its PID. Before your report, stop everything you started, even when a step failed, and never leave a watcher (`--watch`, `tail -f`, a dev server) running.
 
 ## Gates, once at the end
 
@@ -41,9 +47,7 @@ not done: <anything left, or "none">
 
 ## Never
 
-Commit, stage, push, edit `plan.md` or `master.md`, start or stop services, or delete anything the plan does not name.
-
-A plan's `## Docs` line is a step: rewrite each page it names to say how things work now, in at most about 10 KB, and never append history.
+Commit, stage, push, edit `plan.md`, start or stop services, or delete anything the plan does not name.
 
 ## Report
 

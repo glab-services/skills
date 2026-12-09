@@ -23,8 +23,10 @@ Read `AGENTS.md` at the repo root first, then `plan/<slug>/plan.md` and `plan/<s
 
 Report only real findings, each as `file:line — what is wrong — the fix`. Style preferences are not findings. Do not re-run the gates: the developer ran them and the manager runs them once more. Run a command only to settle a specific finding.
 
-On a second round, your dispatch lists the first round's findings. Check those and the lines changed since. Do not review the whole change again.
+Docs are not yours to review: `/project:docs` writes them after you.
+
+On a second round, your dispatch lists the first round's findings. Read no plan and no result again: check those findings and the lines changed since, and nothing else.
 
 ## Report
 
-At most 15 lines: the findings, then one last line, `SHIP` or `FIX`.
+At most 10 lines: the findings, then one last line, `SHIP` or `FIX`.
