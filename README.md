@@ -1,6 +1,6 @@
 # skills
 
-A public Claude Code plugin marketplace, `glab-services`: teams of Claude Code sessions for deciding what to build, building it and auditing it.
+A public Claude Code plugin marketplace, `glab-services`: teams of Claude Code sessions for deciding what to build, building it, testing it and auditing it.
 
 ## Plugins
 
@@ -8,6 +8,7 @@ A public Claude Code plugin marketplace, `glab-services`: teams of Claude Code s
 |---|---|---|---|
 | `project` | The project workflow: a manager session runs a planner, a developer, a reviewer and a committer through plan → develop → review → commit → push; a lead writes issues in a milestone and merges each manager's PR. | each code repo | [`plugins/project`](plugins/project/README.md) |
 | `product` | The product lead: talk a feature through, and it writes a short epic page on a GitHub wiki, ready for the project lead. | the product repo | [`plugins/product`](plugins/product/README.md) |
+| `test` | Manual QA: `/test:unit`, `/test:e2e` and `/test:regression`, each in its own tester agent, each ending in a short verdict. | each code repo | [`plugins/test`](plugins/test/README.md) |
 | `audit` | A full audit of a product and its repos, on any git host: security, logic, performance, reliability, test gaps and drift from the epics, with verified findings and the top fixes. | the folder you run audits from | [`plugins/audit`](plugins/audit/README.md) |
 
 How the plugins work together, and a longer description of each: [`plugins/README.md`](plugins/README.md). Every skill, agent and workflow: [`docs/features/`](docs/features/).
@@ -26,6 +27,7 @@ Linux with bash. macOS is not supported, except by `audit`, which accepts macOS 
    ```bash
    claude plugin install project@glab-services   # in a code repo
    claude plugin install product@glab-services   # in the product repo
+   claude plugin install test@glab-services      # in a code repo, optional
    claude plugin install audit@glab-services     # where you run audits
    ```
 
